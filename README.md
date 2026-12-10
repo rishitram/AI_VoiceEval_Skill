@@ -1,8 +1,10 @@
 # Voice Eval Skill
 
-Scores transcripts of calls between a patient and an AI receptionist at a medical office. Each call gets a 0-10 score on seven metrics, a weighted overall score, and a PASS / BORDERLINE / FAIL label. Calls are sorted worst first, so you know which ones to read.
+Pretty Good AI is a healthcare voice agent startup that gives doctors' offices voice agents to handle patient calls. Improving those agents means reviewing call transcripts, and doing that by hand is very time consuming. So I built a Python skill that an AI agent can run to grade calls automatically.
 
-Six of the metrics are graded by a local LLM through [Ollama](https://ollama.com). The seventh, pacing, is computed straight from the turn timestamps. I built it for the Pretty Good AI voice-agent challenge, but it works on any call that fits the transcript format below.
+A local LLM judge scores each call on six things, like goal completion, accuracy and tone, and code measures response timing. Calls get a PASS, BORDERLINE or FAIL label and are ranked so the team can investigate the worst ones first.
+
+I built it for the Pretty Good AI voice-agent challenge. The judge runs through [Ollama](https://ollama.com), and it works on any call that fits the transcript format below.
 
 ## Quick start
 
