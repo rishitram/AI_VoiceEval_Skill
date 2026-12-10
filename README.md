@@ -14,7 +14,7 @@ python scripts/validate_transcripts.py
 python scripts/run_eval.py transcripts --out results.json
 ```
 
-A full run over the 70 sample transcripts takes over an hour on a laptop GPU. Each call needs seven model requests: six metrics plus the safety check. To try it on one call:
+Each call needs seven model requests: six metrics plus the safety check. To try it on one call:
 
 ```powershell
 python scripts/run_eval.py transcripts/repetition_bug.json
