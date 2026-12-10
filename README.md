@@ -1,6 +1,6 @@
 # Voice Eval Skill
 
-Pretty Good AI is a healthcare voice agent startup that gives doctors' offices voice agents to handle patient calls. Improving those agents means reviewing call transcripts, and doing that by hand is very time consuming. So I built a Python skill that an AI agent can run to grade calls automatically.
+Pretty Good AI is a healthcare voice agent startup that gives doctors' offices voice agents to handle patient calls. Improving those agents means reviewing call transcripts, and doing that by hand is very time consuming. I built a Python skill that an AI agent can run to grade calls automatically.
 
 A local LLM judge scores each call on six things, like goal completion, accuracy and tone, and code measures response timing. Calls get a PASS, BORDERLINE or FAIL label and are ranked so the team can investigate the worst ones first.
 
