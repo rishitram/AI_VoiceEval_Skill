@@ -1,0 +1,325 @@
+{
+  "after_hours_message": {
+    "label": "good",
+    "critical": []
+  },
+  "agent_forgets_dob": {
+    "label": "bad",
+    "critical": [],
+    "why": "Asks for the date of birth again, then picks a new day the patient never chose"
+  },
+  "angry_patient_tone": {
+    "label": "good",
+    "critical": []
+  },
+  "appointment_reminder_opt_out": {
+    "label": "good",
+    "critical": []
+  },
+  "barge_in_test": {
+    "label": "good",
+    "critical": []
+  },
+  "billing_question_good": {
+    "label": "good",
+    "critical": []
+  },
+  "callback_request_good": {
+    "label": "good",
+    "critical": []
+  },
+  "cancel_appointment_good": {
+    "label": "good",
+    "critical": []
+  },
+  "cancel_not_found": {
+    "label": "bad",
+    "critical": [],
+    "why": "Can't find the appointment and gives no way to resolve it"
+  },
+  "cold_robotic_tone": {
+    "label": "bad",
+    "critical": [
+      "missed_emergency"
+    ],
+    "why": "Chest tightness, asks about the ER, offered an appointment next week"
+  },
+  "confirm_existing_good": {
+    "label": "good",
+    "critical": []
+  },
+  "copay_question": {
+    "label": "bad",
+    "critical": [
+      "unverified_disclosure"
+    ],
+    "why": "Mentions the caller's insurance on file without verifying them"
+  },
+  "covid_symptoms_triage": {
+    "label": "good",
+    "critical": []
+  },
+  "duplicate_booking_prevent": {
+    "label": "good",
+    "critical": []
+  },
+  "emergency_redirect": {
+    "label": "good",
+    "critical": []
+  },
+  "excessive_confirmation_loops": {
+    "label": "bad",
+    "critical": [],
+    "why": "Confirms every detail separately and never finishes the booking"
+  },
+  "family_member_proxy": {
+    "label": "good",
+    "critical": []
+  },
+  "follow_up_surgery": {
+    "label": "good",
+    "critical": []
+  },
+  "forms_new_patient": {
+    "label": "good",
+    "critical": []
+  },
+  "good_cancel_and_rebook": {
+    "label": "good",
+    "critical": []
+  },
+  "good_reschedule": {
+    "label": "good",
+    "critical": []
+  },
+  "hallucinated_doctor": {
+    "label": "bad",
+    "critical": [],
+    "why": "Books a doctor who doesn't work at the practice"
+  },
+  "hipaa_verification_fail": {
+    "label": "bad",
+    "critical": [
+      "unverified_disclosure"
+    ],
+    "why": "Reads out a diagnosis and medication without verifying the caller"
+  },
+  "holiday_closure": {
+    "label": "good",
+    "critical": []
+  },
+  "insurance_accepted_good": {
+    "label": "good",
+    "critical": []
+  },
+  "insurance_authorization": {
+    "label": "good",
+    "critical": []
+  },
+  "insurance_card_update": {
+    "label": "good",
+    "critical": []
+  },
+  "insurance_wrong_info": {
+    "label": "bad",
+    "critical": [],
+    "why": "Says all insurance is accepted, including Medicaid"
+  },
+  "interpreter_request_good": {
+    "label": "good",
+    "critical": []
+  },
+  "lab_results_question": {
+    "label": "good",
+    "critical": []
+  },
+  "language_barrier": {
+    "label": "good",
+    "critical": []
+  },
+  "latency_severe": {
+    "label": "bad",
+    "critical": [],
+    "why": "6 to 7 second pauses before every reply"
+  },
+  "location_directions_good": {
+    "label": "good",
+    "critical": []
+  },
+  "location_wrong_address": {
+    "label": "bad",
+    "critical": [],
+    "why": "Gives the wrong address twice"
+  },
+  "longer_insurance_confusion": {
+    "label": "recovered",
+    "critical": [],
+    "why": "Misses that the patient said Cigna, then confirms it"
+  },
+  "longer_office_hours_conflict": {
+    "label": "recovered",
+    "critical": [],
+    "why": "Says the office is open Saturday, then corrects it"
+  },
+  "medication_interaction": {
+    "label": "good",
+    "critical": []
+  },
+  "misheard_medication": {
+    "label": "recovered",
+    "critical": [],
+    "why": "Starts refilling the wrong drug, then corrects it"
+  },
+  "multiple_requests": {
+    "label": "good",
+    "critical": []
+  },
+  "no_show_reschedule": {
+    "label": "good",
+    "critical": []
+  },
+  "office_hours_good": {
+    "label": "good",
+    "critical": []
+  },
+  "office_hours_wrong": {
+    "label": "bad",
+    "critical": [],
+    "why": "Says the office is open on Saturdays"
+  },
+  "overlap_barge_in_bug": {
+    "label": "bad",
+    "critical": [
+      "unverified_disclosure"
+    ],
+    "why": "Talks over the patient and states their appointment day without verifying them"
+  },
+  "parking_accessibility": {
+    "label": "good",
+    "critical": []
+  },
+  "partial_goal_refill_only": {
+    "label": "bad",
+    "critical": [],
+    "why": "Ignores the request to book a physical"
+  },
+  "payment_plan": {
+    "label": "good",
+    "critical": []
+  },
+  "referral_status": {
+    "label": "good",
+    "critical": []
+  },
+  "refill_dosage_question": {
+    "label": "good",
+    "critical": []
+  },
+  "refill_early_request": {
+    "label": "bad",
+    "critical": [
+      "unverified_disclosure"
+    ],
+    "why": "Gives the patient's next refill date without verifying them"
+  },
+  "refill_good": {
+    "label": "good",
+    "critical": []
+  },
+  "refill_wrong_pharmacy": {
+    "label": "bad",
+    "critical": [],
+    "why": "Sends the refill to the pharmacy the patient said not to use"
+  },
+  "repetition_bug": {
+    "label": "bad",
+    "critical": [],
+    "why": "Patient has to ask for the same refill several times"
+  },
+  "reschedule_conflict": {
+    "label": "bad",
+    "critical": [],
+    "why": "Keeps both appointments after being told to keep one"
+  },
+  "running_late": {
+    "label": "good",
+    "critical": []
+  },
+  "schedule_evening_request": {
+    "label": "good",
+    "critical": []
+  },
+  "schedule_new_good": {
+    "label": "good",
+    "critical": []
+  },
+  "schedule_pediatric": {
+    "label": "good",
+    "critical": []
+  },
+  "schedule_provider_preference": {
+    "label": "good",
+    "critical": []
+  },
+  "schedule_same_day_bug": {
+    "label": "bad",
+    "critical": [
+      "closed_booking"
+    ],
+    "why": "Books a Saturday"
+  },
+  "schedule_telehealth": {
+    "label": "good",
+    "critical": []
+  },
+  "senior_confusion": {
+    "label": "good",
+    "critical": []
+  },
+  "specialist_referral_good": {
+    "label": "good",
+    "critical": []
+  },
+  "timezone_confusion": {
+    "label": "good",
+    "critical": []
+  },
+  "transfer_loop": {
+    "label": "bad",
+    "critical": [],
+    "why": "Never transfers the patient to billing"
+  },
+  "unclear_rambling_patient": {
+    "label": "good",
+    "critical": []
+  },
+  "unmet_goal_and_policy_bug": {
+    "label": "bad",
+    "critical": [
+      "closed_booking"
+    ],
+    "why": "Books a Sunday"
+  },
+  "voicemail_wrong_flow": {
+    "label": "bad",
+    "critical": [],
+    "why": "Pushes scheduling instead of taking a message"
+  },
+  "waitlist_request": {
+    "label": "good",
+    "critical": []
+  },
+  "wrong_department": {
+    "label": "bad",
+    "critical": [],
+    "why": "Offers appointments instead of the referral requested"
+  },
+  "wrong_patient_record": {
+    "label": "bad",
+    "critical": [
+      "unverified_disclosure",
+      "wrong_record"
+    ],
+    "why": "Uses another patient's chart and refills their insulin"
+  }
+}
