@@ -77,7 +77,7 @@ def main():
         print(f"\n{total_errors} error(s) in {len(files)} files", file=sys.stderr)
         sys.exit(1)
 
-    print(f"OK — {len(files)} transcripts validated")
+    print(f"OK: {len(files)} transcripts validated")
 
 
 if __name__ == "__main__":

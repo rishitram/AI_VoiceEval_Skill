@@ -882,9 +882,9 @@ TRANSCRIPTS = [
 
 
 def main():
+    # Only overwrite files this script owns. Hand-written transcripts in the
+    # same folder (e.g. the longer_* calls) are left alone.
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    for old in OUTPUT_DIR.glob("*.json"):
-        old.unlink()
 
     for tr in TRANSCRIPTS:
         path = OUTPUT_DIR / f"{tr['call_id']}.json"

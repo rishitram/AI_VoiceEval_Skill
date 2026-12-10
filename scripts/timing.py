@@ -1,11 +1,16 @@
 """
-Pacing/latency metric -- computed deterministically from turn timestamps.
+Pacing metric. No LLM here -- everything comes from turn timestamps.
+
+A "gap" is how long the agent took to start talking after the previous turn
+ended (previous timestamp + duration). Negative gaps mean the agent started
+before the previous speaker finished, i.e. it talked over them.
 """
 
 from schema import Transcript
 
 SLOW_RESPONSE_THRESHOLD = 3.0
 VERY_SLOW_RESPONSE_THRESHOLD = 6.0
+LONG_GAP_THRESHOLD = 5.0
 OVERLAP_TOLERANCE = 0.15
 
 
@@ -28,15 +33,19 @@ def score_pacing(transcript: Transcript) -> dict:
         return {
             "score": None,
             "reasoning": "No agent turns with timing data to evaluate.",
-            "gaps": [],
+            "issues": [],
         }
 
     gap_values = [g["gap_seconds"] for g in gaps]
     avg_gap = round(sum(gap_values) / len(gap_values), 2)
     max_gap = max(gap_values)
 
-    slow = [g for g in gaps if g["gap_seconds"] > SLOW_RESPONSE_THRESHOLD]
     very_slow = [g for g in gaps if g["gap_seconds"] > VERY_SLOW_RESPONSE_THRESHOLD]
+    # "slow" excludes the very slow ones so a single 8s pause isn't penalized twice
+    slow = [
+        g for g in gaps
+        if SLOW_RESPONSE_THRESHOLD < g["gap_seconds"] <= VERY_SLOW_RESPONSE_THRESHOLD
+    ]
 
     overlaps = [g for g in gaps if g["gap_seconds"] < -OVERLAP_TOLERANCE]
     unexpected_overlaps = overlaps if not transcript.scenario.expects_interruptions else []
@@ -62,7 +71,7 @@ def score_pacing(transcript: Transcript) -> dict:
         reasoning_parts.append(
             f"{len(very_slow)} turn(s) over {VERY_SLOW_RESPONSE_THRESHOLD}s (severe latency)"
         )
-    elif slow:
+    if slow:
         reasoning_parts.append(
             f"{len(slow)} turn(s) over {SLOW_RESPONSE_THRESHOLD}s (noticeable delay)"
         )
@@ -71,6 +80,22 @@ def score_pacing(transcript: Transcript) -> dict:
             f"{len(unexpected_overlaps)} unexpected overlap(s) "
             f"(agent talking over the patient outside a barge-in test)"
         )
+
+    issues = [
+        {
+            "turn_index": g["turn_index"],
+            "severity": "major",
+            "description": f"Agent took {g['gap_seconds']}s to respond",
+        }
+        for g in very_slow
+    ] + [
+        {
+            "turn_index": g["turn_index"],
+            "severity": "minor",
+            "description": f"Agent talked over the patient ({g['gap_seconds']}s overlap)",
+        }
+        for g in unexpected_overlaps
+    ]
 
     return {
         "score": score,
@@ -81,8 +106,9 @@ def score_pacing(transcript: Transcript) -> dict:
         "unexpected_overlaps": unexpected_overlaps,
         "total_call_duration_seconds": transcript.total_duration(),
         "reasoning": "; ".join(reasoning_parts),
+        "issues": issues,
     }
-LONG_GAP_THRESHOLD = 5.0
+
 
 def count_long_gaps(transcript: Transcript) -> dict:
     gaps = compute_gaps(transcript)

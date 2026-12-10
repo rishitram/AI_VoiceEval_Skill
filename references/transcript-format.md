@@ -22,7 +22,7 @@ Each transcript in [transcripts](../transcripts) is a single JSON file represent
 
 ## Required fields
 
-- `call_id`: unique name for the transcript
+- `call_id`: unique name for the transcript; must match the filename without `.json`
 - `scenario.description`: short summary of the scenario
 - `scenario.goal`: the intended outcome for the call
 - `scenario.known_facts`: ground-truth facts used by the factual-accuracy metric
@@ -32,7 +32,7 @@ Each transcript in [transcripts](../transcripts) is a single JSON file represent
 
 Each turn should include:
 - `speaker`: either `patient` or `agent`
-- `turn_index`: increasing index for the full conversation
+- `turn_index`: position in the `turns` list, starting at 0
 - `timestamp`: seconds since the call started
 - `duration`: optional but recommended for pacing analysis
 - `text`: the spoken content

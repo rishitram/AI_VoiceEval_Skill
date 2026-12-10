@@ -40,15 +40,19 @@ calls.
 │   ├── prompts.py
 │   ├── schema.py
 │   ├── timing.py
+│   ├── validate_transcripts.py
+│   ├── generate_transcripts.py
 │   └── requirements.txt
+├── references/
+├── tests/
 └── transcripts/
     ├── good_reschedule.json
     ├── repetition_bug.json
     └── ...
 ```
 
-The old references folder is optional and not required for the evaluation flow.
-For submission, the important part is the transcript corpus and the eval output.
+`references/` holds the transcript format and metric notes. It isn't needed to
+run the evaluator.
 
 ## Prerequisites
 
@@ -68,15 +72,22 @@ For submission, the important part is the transcript corpus and the eval output.
 All transcript JSON files should live in {baseDir}/transcripts/. Each file
 should contain one full conversation with turn-level timestamps.
 
-### 2. Run the evaluator
+### 2. Validate, then run the evaluator
+
+```bash
+python3 {baseDir}/scripts/validate_transcripts.py {baseDir}/transcripts/
+```
 
 ```bash
 python3 {baseDir}/scripts/run_eval.py {baseDir}/transcripts/ --out results.json --sort overall
 ```
 
 Useful options:
-- `--metrics goal_completion factual_accuracy` for a smaller run
+- `--metrics goal_completion factual_accuracy` for a smaller run (unknown metric
+  names are rejected)
 - `--model mistral:7b` if you want a different Ollama model
+- `--safety-model qwen2.5:14b` to run the critical-failure check on a bigger
+  model (8B models flag lots of normal calls as critical)
 - `--sort overall` to rank the weakest calls first
 
 For a single transcript:
@@ -86,8 +97,10 @@ python3 {baseDir}/scripts/run_eval.py {baseDir}/transcripts/repetition_bug.json
 
 ### 3. Review the weakest calls
 
-Open the lowest-scoring files from results.json and inspect the transcript at the
-flagged turn before writing a bug report. Small local judges can be noisy, so
+Open the lowest-scoring calls in results.json. Each call's `_summary.issues`
+list gives the metric and turn index for every problem the judge found, and
+`_summary.critical_failures` lists anything that forced a FAIL. Read the
+transcript at those turns before writing a bug report. Small local judges can be noisy, so
 use them as a triage tool rather than a final source of truth.
 
 ### 4. Write your bug report
