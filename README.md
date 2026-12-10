@@ -134,9 +134,3 @@ SKILL.md                   Instructions for running this as an agent skill
 ```
 
 Run the tests with `python -m pytest tests`.
-
-## Caveats
-
-- The sample transcripts are synthetic. I wrote them to cover specific failure modes (repetition loops, wrong office hours, HIPAA slips, latency, barge-in, and so on). Some are clear-cut on purpose, so they test the evaluator more than they test any real agent.
-- An 8B model is a noisy judge. Scores for the same call can move a point or two between runs, and it sometimes misses or invents a violation. Use the ranking to decide which transcripts to read, then confirm the problem yourself at the turn index it points to.
-- `generate_transcripts.py` overwrites the files it generates. Hand-written transcripts in `transcripts/` are left alone.
